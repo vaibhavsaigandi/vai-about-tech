@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}, a tech blog by ${site.author}`, template: `%s | ${site.name}` },
   description: site.tagline,
-  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  alternates: { types: { 'application/rss+xml': '/rss' } },
   openGraph: { type: 'website', siteName: site.name, title: site.name, description: site.tagline },
   twitter: { card: 'summary_large_image' },
 }
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="brand">{site.name}</Link>
           <nav aria-label="Site">
             <a href={site.portfolio}>Portfolio</a>
-            <a href="/feed.xml">RSS</a>
+            <a href="/rss">RSS</a>
             <ThemeToggle />
           </nav>
         </header>
