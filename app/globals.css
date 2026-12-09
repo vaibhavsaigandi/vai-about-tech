@@ -1,0 +1,68 @@
+/* Same look as the portfolio: Patrick Hand headings, system sans body, night and day themes. */
+:root {
+  --paper: #000000; --ink: #f5f5f5; --soft: #a6a6a6; --line: #303030; --wash: #171717;
+  --button: #f5f5f5; --on-button: #000000; --accent: #f5f5f5;
+  --display: "Patrick Hand", cursive;
+  --small: 0.85rem; --text: 0.9rem; --radius: 10px; --radius-s: 8px;
+  color-scheme: dark;
+}
+:root[data-theme="day"] {
+  --paper: #fbf6ee; --ink: #14202b; --soft: #4a5968; --line: #c5d3de; --wash: #e8eef3;
+  --button: #1d5c96; --on-button: #f4f9ff; --accent: #1d5c96; color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+:root[data-theme="day"] body { background: linear-gradient(#a9d4f2, #fde4c6 380px, #fbf6ee 760px) no-repeat, #fbf6ee; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #2f7fd8; outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; }
+h1 { font-size: clamp(2.4rem, 6vw, 3rem); line-height: 1.1; margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.8rem; line-height: 1.2; margin: 2rem 0 0.6rem; }
+h3 { font-size: 1.3rem; line-height: 1.25; margin: 1.5rem 0 0.4rem; }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem 0; }
+.brand { font-family: var(--display); font-size: 1.6rem; text-decoration: none; letter-spacing: 0.02em; }
+.top nav { display: flex; align-items: center; gap: 1rem; font-size: var(--text); }
+.top nav a { color: var(--soft); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.search-open { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius-s); padding: 0.3rem 0.7rem; font-size: var(--text); }
+.icon { width: 1.05em; height: 1.05em; margin-right: 0.45em; stroke-width: 1.9; }
+
+.lead { font-size: 1.1rem; color: var(--soft); margin: 0 0 2rem; }
+.meta { color: var(--soft); font-size: var(--small); margin: 0 0 0.6rem; }
+.empty { color: var(--soft); }
+.posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; background: color-mix(in srgb, var(--paper) 92%, transparent); }
+.card h2 { margin: 0 0 0.2rem; font-size: 1.5rem; }
+.card h2 a { text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 0.6rem; font-size: var(--text); }
+.card .meta { font-size: var(--small); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 !important; }
+.tags span { background: var(--wash); border-radius: 4px; padding: 0.05rem 0.45rem; font-size: var(--small); }
+
+.prose { font-size: 1.05rem; line-height: 1.7; }
+.prose p, .prose ul, .prose ol, .prose pre, .prose blockquote { margin: 0 0 1.1rem; }
+.prose li { margin-bottom: 0.3rem; }
+.prose a { color: var(--accent); }
+.prose img { max-width: 100%; border-radius: var(--radius-s); }
+.prose blockquote { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--soft); }
+.prose code { background: var(--wash); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.9em; }
+.prose pre { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 0.9rem 1rem; overflow-x: auto; line-height: 1.5; }
+.prose pre code { background: none; padding: 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: var(--text); display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+footer { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: var(--text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 0.25s, box-shadow 0.25s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / 0.12); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
